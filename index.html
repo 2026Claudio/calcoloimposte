@@ -265,6 +265,48 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
     </fieldset>
 
     <fieldset>
+      <legend>Contributi INPS <code>quadro RR</code></legend>
+      <div class="field">
+        <label for="inpsGest">Gestione previdenziale</label>
+        <select id="inpsGest">
+          <option value="none">Nessuna (o cassa professionale)</option>
+          <option value="art">Artigiani</option>
+          <option value="com">Commercianti</option>
+          <option value="gs">Gestione separata, professionisti</option>
+        </select>
+      </div>
+      <div class="sub-box" id="inpsBox">
+        <div class="field">
+          <label for="redditoInps" id="redditoInpsLabel">Reddito imponibile previdenziale</label>
+          <div class="inp"><input id="redditoInps" inputmode="decimal" placeholder="automatico"><span class="unit">€</span></div>
+          <small id="redditoInpsHint"></small>
+        </div>
+        <div class="field ac-only">
+          <label for="inpsRid">Riduzione contributiva</label>
+          <select id="inpsRid">
+            <option value="0">Nessuna</option>
+            <option value="0.35">35%, regime agevolato forfettari</option>
+            <option value="0.5">50%, over 65 già pensionati</option>
+            <option value="0.5n">50%, nuovi iscritti nel 2025</option>
+          </select>
+        </div>
+        <label class="check ac-only"><input type="checkbox" id="inpsPost"> Iscritto dal 1996, senza contributi prima (massimale più alto)</label>
+        <div class="field gs-only">
+          <label for="gsAliq">Aliquota gestione separata</label>
+          <select id="gsAliq">
+            <option value="26.07">26,07%: senza altra previdenza obbligatoria</option>
+            <option value="24">24%: pensionati o già assicurati altrove</option>
+          </select>
+        </div>
+        <div class="field" id="accInpsWrap">
+          <label for="accInps">Acconti INPS versati per il 2025</label>
+          <div class="inp"><input id="accInps" inputmode="decimal" value="0"><span class="unit">€</span></div>
+          <small>Acconti sul reddito eccedente il minimale (artigiani e commercianti) o acconti della gestione separata versati nel 2025: danno il saldo di giugno 2026.</small>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
       <legend>Lavoro e pensione <code>RN7</code></legend>
       <div class="field">
         <label for="tipo">Tipo di reddito prevalente</label>
@@ -453,6 +495,10 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
           <div class="inp"><input id="versForf" inputmode="decimal" placeholder="= 1ª rata storico"><span class="unit">€</span></div>
         </div>
         <label class="check forf-only"><input type="checkbox" id="isaForf"> Forfettario: rate 50% + 50%</label>
+        <div class="field inps-only">
+          <label for="versInps">INPS: acconti 2026 versati</label>
+          <div class="inp"><input id="versInps" inputmode="decimal" placeholder="= 1ª rata storico"><span class="unit">€</span></div>
+        </div>
       </div>
       <div class="tablewrap"><table class="liq" id="alltable" style="min-width:680px"></table></div>
       <div id="allnote" style="margin-top:12px;display:flex;flex-direction:column;gap:8px"></div>
@@ -538,6 +584,13 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
         <li><b>Acconti:</b> cedolare (rigo LC2, codici 1840 e 1841) e imposta sostitutiva (base LM42, codici 1790 e 1791) seguono le stesse regole dell'IRPEF: 100% della base se almeno 52 €, con metodo storico o previsionale. La cedolare si versa sempre al 40% + 60%; i forfettari con attività soggette a ISA versano al 50% + 50% (art. 12-quinquies D.L. 34/2019).</li>
         <li><b>Acconto dell'addizionale comunale (RV17):</b> 30% dell'imponibile per l'aliquota comunale deliberata per l'anno precedente, se l'imponibile supera la soglia di esenzione, meno quanto trattenuto dal datore di lavoro (RC10 col. 5). Si versa a giugno con il saldo (codice 3843) e non rientra nei versamenti di novembre.</li>
       </ol>
+      <h3>Contributi INPS (quadro RR)</h3>
+      <ol>
+        <li><b>Artigiani e commercianti</b> (circolare INPS 14/2026; fascicolo 2 per il 2025): contributi fissi sul minimale (18.808 € nel 2026, 18.555 € nel 2025) più l'aliquota sul reddito eccedente: 24% artigiani e 24,48% commercianti fino a 56.224 € (55.448 € nel 2025), un punto in più oltre, fino al massimale di 93.707 € (92.413 € nel 2025) o 122.295 € (120.607 € nel 2025) per chi è iscritto dal 1996 senza contributi precedenti. Maternità 0,62 € al mese. Riduzioni: 35% per i forfettari in regime agevolato, 50% per gli over 65 pensionati e per i nuovi iscritti del 2025. Il reddito è quello d'impresa dell'anno; per i forfettari il reddito lordo LM34.</li>
+        <li><b>Gestione separata</b> (circolari INPS 8/2026 e 62/2026): 26,07% (25% IVS + 0,72% + 0,35% ISCRO) per chi non ha altra previdenza, 24% per pensionati o già assicurati, fino al massimale di 122.295 € (120.607 € nel 2025). Nessun minimale di versamento.</li>
+        <li><b>Acconti 2026:</b> i contributi eccedenti il minimale (artigiani e commercianti) e quelli della gestione separata si versano alle scadenze delle imposte: saldo 2025 e primo acconto entro il 30 giugno (30 luglio con lo 0,40%), secondo acconto entro il 30 novembre 2026, non rateizzabile. Artigiani e commercianti: acconto pari al contributo sull'eccedenza del reddito 2025, in due rate uguali. Gestione separata: 80% del contributo sul reddito 2025, in due rate del 40%. In entrambi i casi si applicano le aliquote 2026. Causali F24: AP (artigiani), CP (commercianti), PXX (gestione separata al 26,07%), P10 (al 24%).</li>
+        <li><b>Deducibilità:</b> i contributi versati nell'anno si deducono dal reddito (rigo RP21, o LM35 per i forfettari): inseriscili nei campi relativi con gli importi effettivamente pagati nell'anno, perché il calcolatore non li riporta da solo.</li>
+      </ol>
       <h3>Acconto IRPEF 2026 (righi RN61–RN62)</h3>
       <ol>
         <li><b>Metodo storico:</b> l'acconto è pari al 100% del rigo RN34 (o RN61 col. 4 nei casi particolari) e non è dovuto se l'importo è inferiore a 52 €. Si versa il 40% entro il 30 giugno 2026 (30 luglio con lo 0,40%) e il 60% entro il 30 novembre 2026. Per i soggetti ISA le rate sono del 50%. Se la prima rata non supera 103 € (acconto sotto 257,52 €), si versa tutto in un'unica soluzione entro il 30 novembre.</li>
@@ -587,14 +640,21 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
   var DEFAULTS = { reddito: "45000", abitaz: "0", contributi: "0", deducibili: "0", prev: "0", cedolare: "0", tipo: "dip", giorni: "365", contratto: "ti", redditoLav: "",
     coniuge: false, mesiConiuge: "12", figliDetr: "0", percFigli: "100", figliTot: "0", ascendenti: "0", disabile: false,
     sanitarie: "1200", mutuo: "0", spese19: "800", edilizi: "0", altreDetr: "0", regione: "custom", addReg: "1,23", addCom: "0,8", esenzCom: "0", ritenute: "0", acconti: "",
-    accTrattCom: "0", ced21: "0", ced10: "0", ced26: "0", ritCed: "0", forf: false, coeffForf: "7", ricavi: "0", contribForf: "0", startup: false };
+    accTrattCom: "0", ced21: "0", ced10: "0", ced26: "0", ritCed: "0", forf: false, coeffForf: "7", ricavi: "0", contribForf: "0", startup: false,
+    inpsGest: "none", redditoInps: "", inpsRid: "0", inpsPost: true, gsAliq: "26.07", accInps: "0" };
   // Esempio: professionista con ritenute d'acconto e reddito in calo nel 2026
   var EXAMPLE = {
-    2025: Object.assign({}, DEFAULTS, { reddito: "62000", tipo: "aut", contributi: "9500", sanitarie: "1400", spese19: "900", ritenute: "7000", acconti: "9800", ced21: "7200" }),
-    2026: Object.assign({}, DEFAULTS, { reddito: "44000", tipo: "aut", contributi: "7200", sanitarie: "1400", spese19: "900", ritenute: "5200", ced21: "7200" })
+    2025: Object.assign({}, DEFAULTS, { reddito: "62000", tipo: "aut", contributi: "9500", sanitarie: "1400", spese19: "900", ritenute: "7000", acconti: "9800", ced21: "7200", inpsGest: "gs", accInps: "12000" }),
+    2026: Object.assign({}, DEFAULTS, { reddito: "44000", tipo: "aut", contributi: "7200", sanitarie: "1400", spese19: "900", ritenute: "5200", ced21: "7200", inpsGest: "gs" })
   };
-  var ACC_DEFAULTS = { rn34dich: "", margine: "0", isa: false, lc1dich: "", versCed: "", lm42dich: "", versForf: "", isaForf: true };
-  var ACC_TEXT = ["rn34dich", "margine", "lc1dich", "versCed", "lm42dich", "versForf"];
+  var ACC_DEFAULTS = { rn34dich: "", margine: "0", isa: false, lc1dich: "", versCed: "", lm42dich: "", versForf: "", isaForf: true, versInps: "" };
+  var ACC_TEXT = ["rn34dich", "margine", "lc1dich", "versCed", "lm42dich", "versForf", "versInps"];
+  // Parametri INPS: fascicolo 2 Redditi PF 2026 (2025); circolari INPS 14/2026 e 8/2026 (2026)
+  var INPS = {
+    2025: { min: 18555, soglia: 55448, mAnte: 92413, mPost: 120607, gsMax: 120607 },
+    2026: { min: 18808, soglia: 56224, mAnte: 93707, mPost: 122295, gsMax: 122295 }
+  };
+  var MATERNITA = 7.44; // 0,62 euro al mese
   var COEFF = [
     [40, "Industrie alimentari e delle bevande (10-11)"],
     [40, "Commercio all'ingrosso e al dettaglio (45, 46.2-46.9, 47.1-47.7, 47.9)"],
@@ -609,8 +669,8 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
   var CLIENT_DEFAULTS = { cliente: "", studio: "", metodo: "auto", noteCliente: "" };
   var CLIENT_IDS = Object.keys(CLIENT_DEFAULTS);
   var IDS = Object.keys(DEFAULTS);
-  var CHECKS = { coniuge: 1, disabile: 1, isa: 1, forf: 1, startup: 1, isaForf: 1 };
-  var SELECTS = { tipo: 1, contratto: 1, percFigli: 1, regione: 1, coeffForf: 1 };
+  var CHECKS = { coniuge: 1, disabile: 1, isa: 1, forf: 1, startup: 1, isaForf: 1, inpsPost: 1 };
+  var SELECTS = { tipo: 1, contratto: 1, percFigli: 1, regione: 1, coeffForf: 1, inpsGest: 1, inpsRid: 1, gsAliq: 1 };
   var KEY = "irpef2026-inputs-v3";
   var $ = function (id) { return document.getElementById(id); };
 
@@ -704,6 +764,29 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
     return 750 * n * t4((80000 - R) / 80000);
   }
 
+  // Contributi INPS di un anno, con i parametri dell'anno "py"
+  function contribInps(inp, base, py) {
+    var P = INPS[py], g = inp.inpsGest, out = { fixed: 0, ecc: 0, tot: 0, aliq: 0 };
+    if (g === "art" || g === "com") {
+      var a1 = g === "art" ? 0.24 : 0.2448, a2 = a1 + 0.01;
+      var mass = inp.inpsPost ? P.mPost : P.mAnte;
+      var f = 1 - (parseFloat(inp.inpsRid) || 0);
+      var r = Math.max(base, 0);
+      out.fixed = P.min * a1 * f + MATERNITA;
+      out.ecc = (Math.max(Math.min(r, P.soglia) - P.min, 0) * a1 + Math.max(Math.min(r, mass) - P.soglia, 0) * a2) * f;
+      out.aliq = a1;
+    } else if (g === "gs") {
+      out.aliq = (parseFloat(inp.gsAliq) || 26.07) / 100;
+      out.ecc = Math.min(Math.max(base, 0), P.gsMax) * out.aliq;
+    }
+    out.tot = out.fixed + out.ecc;
+    return out;
+  }
+  function inpsBase(inp, Rc, fLordo) {
+    if (String(inp.redditoInpsRaw == null ? "" : inp.redditoInpsRaw).trim() !== "") return Math.max(inp.redditoInps, 0);
+    return inp.forf ? fLordo : Rc;
+  }
+
   function calc(inp, year) {
     var P = YEARS[year];
     var Rc = Math.max(inp.reddito, 0);
@@ -774,6 +857,9 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
     var rn34 = netta - Math.max(inp.ritenute, 0) - Math.max(-cDiff, 0);
     var saldo = rn34 - Math.max(inp.acconti || 0, 0);
     var carico = netta + addReg + addCom - somma + cImp + fImp;
+    var iBase = inp.inpsGest === "none" ? 0 : inpsBase(inp, Rc, fLordo);
+    var iC = contribInps(inp, iBase, year);
+    var iAccVers = Math.max(inp.accInps || 0, 0);
     var accComDov = imp > inp.esenzCom ? imp * inp.addCom / 100 * 0.3 : 0;
 
     return { Rc: Rc, rn2: rn2, rn3: rn3, prevDed: prevDed, imp: imp, R: R, slices: slices, lordo: lordo,
@@ -782,7 +868,8 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
       edilizi: edilizi, altre: altre, rn22: rn22, netta: netta, incapienza: incapienza,
       addReg: addReg, addCom: addCom, accCom: accComDov, accComVers: Math.max(accComDov - Math.max(inp.accTrattCom, 0), 0), rn34: rn34,
       fCoeff: fCoeff, fLordo: fLordo, fContrib: fContrib, fEcc: fEcc, fNetto: fNetto, fImp: fImp, fAliq: fAliq, forf: !!inp.forf, ricavi: Math.max(inp.ricavi, 0),
-      cBase: cBase, cImp: cImp, cDiff: cDiff, ritCed: Math.max(inp.ritCed, 0), saldo: saldo, carico: carico };
+      cBase: cBase, cImp: cImp, cDiff: cDiff, ritCed: Math.max(inp.ritCed, 0),
+      inpsGest: inp.inpsGest, iBase: iBase, iFixed: iC.fixed, iEcc: iC.ecc, iTot: iC.tot, iAccVers: iAccVers, iSaldo: iC.ecc - iAccVers, saldo: saldo, carico: carico };
   }
 
   // ---- Stato: un insieme di dati per anno, più i parametri dell'acconto ----
@@ -795,7 +882,7 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
   } catch (e) {}
 
   function parseSet(raw) {
-    var o = {};
+    var o = { redditoInpsRaw: raw.redditoInps };
     IDS.forEach(function (k) {
       var v = raw[k];
       if (CHECKS[k]) o[k] = !!v;
@@ -864,6 +951,13 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
     $("contrattoWrap").style.visibility = inp.tipo === "dip" ? "visible" : "hidden";
     $("addRegWrap").hidden = inp.regione !== "custom";
     $("forfBox").hidden = !inp.forf;
+    var g = inp.inpsGest, isAC = g === "art" || g === "com";
+    $("inpsBox").hidden = g === "none";
+    Array.prototype.forEach.call(document.querySelectorAll("#f .ac-only"), function (el) { el.hidden = !isAC; });
+    Array.prototype.forEach.call(document.querySelectorAll("#f .gs-only"), function (el) { el.hidden = g !== "gs"; });
+    $("accInpsWrap").hidden = cur !== "2025";
+    $("redditoInpsLabel").textContent = isAC ? "Reddito d'impresa per i contributi (RR2 col. 3)" : "Reddito professionale per i contributi (RR5 col. 11)";
+    $("redditoInpsHint").textContent = "Vuoto: " + (inp.forf ? "reddito forfettario lordo (LM34), prima dei contributi." : "reddito complessivo inserito sopra (RN1).") + (isAC ? " Contributi fissi sul minimale e aliquote " + (g === "art" ? "24% / 25%" : "24,48% / 25,48%") + " sull'eccedenza." : " Nessun minimale: aliquota piena fino al massimale.");
     $("accLabel").textContent = cur === "2025" ? "Acconti versati per il 2025 (RN38)" : "Acconti 2026 già versati";
     $("accHint").textContent = cur === "2025"
       ? "Prima e seconda rata versate nel 2025 per l'anno 2025: danno il saldo di giugno 2026. Non incidono sull'acconto 2026, che si calcola sul rigo RN34."
@@ -897,16 +991,25 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
     var showForf = a.forf || b.forf || hasTxt(acc.lm42dich);
     var ced = confronto(hasTxt(acc.lc1dich) ? num(acc.lc1dich) : a.cDiff, Math.max(b.cDiff, 0) * (1 + margine / 100), acc.versCed, false);
     var frf = confronto(hasTxt(acc.lm42dich) ? num(acc.lm42dich) : a.fImp, b.fImp * (1 + margine / 100), acc.versForf, acc.isaForf !== false);
+    // Contributi INPS: artigiani/commercianti 100% del contributo eccedente il minimale in due rate uguali;
+    // gestione separata 80% del contributo in due rate del 40%. Base: reddito 2025 con le aliquote 2026.
+    var showInps = i25.inpsGest !== "none" || i26.inpsGest !== "none";
+    var g26 = i26.inpsGest !== "none" ? i26 : i25, isGS = g26.inpsGest === "gs";
+    var inpsSt = contribInps(g26, a.iBase, 2026).ecc * (isGS ? 0.8 : 1);
+    var inpsPrev = contribInps(g26, (i26.inpsGest !== "none" ? b.iBase : a.iBase), 2026).ecc * (isGS ? 0.8 : 1) * (1 + margine / 100);
+    var inps = inpsConfronto(inpsSt, inpsPrev, acc.versInps);
     var irp = { st: st, primo: primo, primoDefault: !versatiSet, prevTot: prevTot, prevR2: prevR2, stR2: stR2, minor: minor, baseSt: baseSt, basePrev: basePrev };
     var taxes = [{ key: "irpef", nome: "IRPEF", cod: "4034", cod1: "4033", r: irp }];
     if (showCed) taxes.push({ key: "ced", nome: "Cedolare secca", cod: "1841", cod1: "1840", r: ced });
     if (showForf) taxes.push({ key: "forf", nome: "Imposta sostitutiva forfettario", cod: "1791", cod1: "1790", r: frf });
+    if (showInps) taxes.push({ key: "inps", inps: true, nome: isGS ? "Contributi INPS gestione separata" : "Contributi INPS " + (g26.inpsGest === "art" ? "artigiani" : "commercianti") + " sull'eccedenza", cod: isGS ? (g26.gsAliq === "24" ? "P10" : "PXX") : (g26.inpsGest === "art" ? "AP" : "CP"), r: inps });
     if (taxes.length > 1 && !(irp.baseSt > 0 || irp.basePrev > 0 || (versatiSet && primo > 0))) taxes.shift(); // nessun acconto IRPEF in gioco
     taxes.forEach(function (t) { t.scelta = pickRata(t.r); t.metodo = t.scelta === t.r.prevR2 && t.r.prevR2 !== t.r.stR2 ? "prev" : "storico"; });
     var totScelta = round2(taxes.reduce(function (s0, t) { return s0 + t.scelta; }, 0));
     var totSt = round2(taxes.reduce(function (s0, t) { return s0 + t.r.stR2; }, 0));
     Array.prototype.forEach.call(document.querySelectorAll(".ced-only"), function (el) { el.hidden = !showCed; });
     Array.prototype.forEach.call(document.querySelectorAll(".forf-only"), function (el) { el.hidden = !showForf; });
+    Array.prototype.forEach.call(document.querySelectorAll(".inps-only"), function (el) { el.hidden = !showInps; });
 
     $("summary").innerHTML =
       kpi("hero", "Carico fiscale 2026", fm(b.carico), "IRPEF e addizionali" + (b.cImp ? " + cedolare" : "") + (b.fImp ? " + forfettario" : "") + (b.somma ? " − somma esente" : "")) +
@@ -940,6 +1043,17 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
       ["total", "LM36", "Reddito netto", a.fNetto, b.fNetto],
       ["total", "LM39", "Imposta sostitutiva (" + (a.fAliq === b.fAliq ? (b.fAliq * 100) + "%" : "15% o 5%") + "), base dell'acconto LM42", a.fImp, b.fImp],
       ["", "LM49", "Contributi eccedenti, dedotti dal reddito complessivo", a.fEcc, b.fEcc, a.fEcc || b.fEcc ? "dim" : "skip"]);
+    if (showInps) {
+      var acA = a.inpsGest === "art" || a.inpsGest === "com", acB = b.inpsGest === "art" || b.inpsGest === "com";
+      extraRows.push(
+        ["sect", "", "Contributi INPS (quadro RR)"],
+        ["", "RR", "Reddito imponibile previdenziale", a.iBase, b.iBase, "dim"],
+        ["", "RR2", "Contributi fissi sul minimale (4 rate: maggio, agosto, novembre, febbraio)", a.iFixed, b.iFixed, acA || acB ? "" : "skip"],
+        ["", acA || acB ? "RR2" : "RR5", acA || acB ? "Contributi sul reddito eccedente il minimale" : "Contributo gestione separata", a.iEcc, b.iEcc],
+        ["total", "", "Totale contributi dell'anno", a.iTot, b.iTot],
+        ["minus", "", "Acconti versati per il 2025", a.iAccVers, null, a.iAccVers ? "" : "skip"],
+        ["total", "", "Saldo contributi 2025 (giugno 2026)", a.iSaldo, null, a.iAccVers ? "" : "skip"]);
+    }
     var rows = [
       ["sect", "", "Reddito"],
       ["", "RN1", "Reddito complessivo", a.Rc, b.Rc],
@@ -971,7 +1085,8 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
       ["plus", "RV10", "Addizionale comunale", a.addCom, b.addCom],
       ["", "RV17", "Acconto addizionale comunale anno successivo (30%, al netto del trattenuto)", a.accComVers, b.accComVers, "dim" + (a.accCom || b.accCom ? "" : " skip")],
       ["minus", "", "Somma esente cuneo fiscale (in busta paga)", a.somma, b.somma, anyDip && (a.somma || b.somma) ? "" : "skip"],
-      ["grand", "", "Carico fiscale complessivo", a.carico, b.carico]
+      ["grand", "", "Carico fiscale complessivo", a.carico, b.carico],
+      ["total", "", "Totale imposte e contributi INPS", a.carico + a.iTot, b.carico + b.iTot, showInps ? "" : "skip"]
     ]);
     var html = '<thead><tr><th>Rigo e voce</th><th>2025 · dichiarato</th><th class="y26">2026 · stima</th><th>Δ</th></tr></thead><tbody>';
     rows.forEach(function (r) {
@@ -998,6 +1113,16 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
     var stR2 = st.due ? Math.max(round2(st.tot - Math.max(primo, st.r1)), 0) : 0;
     return { st: st, primo: primo, primoDefault: !set, prevTot: prevTot, prevR2: prevR2, stR2: stR2, minor: round2(stR2 - prevR2), baseSt: baseSt, basePrev: basePrev };
   }
+  function inpsConfronto(totSt, totPrev, versStr) {
+    var tot = round2(Math.max(totSt, 0)), r1 = round2(tot / 2);
+    var st = { due: tot > 0, tot: tot, r1: r1, r2: round2(tot - r1) };
+    var set = String(versStr == null ? "" : versStr).trim() !== "";
+    var primo = set ? num(versStr) : r1;
+    var prevTot = round2(Math.max(totPrev, 0));
+    var prevR2 = Math.max(round2(prevTot - primo), 0);
+    var stR2 = st.due ? Math.max(round2(tot - Math.max(primo, r1)), 0) : 0;
+    return { st: st, primo: primo, primoDefault: !set, prevTot: prevTot, prevR2: prevR2, stR2: stR2, minor: round2(stR2 - prevR2), baseSt: tot, basePrev: prevTot };
+  }
   function pickRata(r) {
     var m = state.client.metodo;
     if (m === "storico") return r.stR2;
@@ -1006,7 +1131,7 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
   }
 
   function renderAll(taxes, totScelta, totSt, a, b) {
-    var h = '<thead><tr><th>Imposta</th><th>Base storica</th><th class="y26">Base previsionale</th><th>Già versato</th><th>2ª rata storico</th><th class="y26">2ª rata previsionale</th></tr></thead><tbody>';
+    var h = '<thead><tr><th>Imposta o contributo</th><th>Base storica</th><th class="y26">Base previsionale</th><th>Già versato</th><th>2ª rata storico</th><th class="y26">2ª rata previsionale</th></tr></thead><tbody>';
     taxes.forEach(function (t) {
       var r = t.r, bp = r.minor > 0.5;
       h += '<tr><td><span class="code">' + t.cod + "</span>" + t.nome + (r.st.unica ? ' <small style="color:var(--muted)">(rata unica)</small>' : "") + "</td><td>" + fm(r.baseSt) + "</td><td>" + fm(r.basePrev) + "</td><td>" + fm(r.primo) + '</td><td class="' + (bp ? "" : "best") + '">' + fm(r.stR2) + '</td><td class="' + (bp ? "best" : "") + '">' + fm(r.prevR2) + "</td></tr>";
@@ -1018,7 +1143,12 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
     var n = [];
     n.push('<div class="notice" style="border-color:var(--accent);background:var(--accent-soft)"><b style="color:var(--accent)">Scegliendo il metodo migliore per ogni imposta</b> il 30 novembre si versano ' + fm(totBest) + (totSt - totBest > 0.5 ? ", " + fm(totSt - totBest) + " in meno rispetto al metodo storico." : ", come con il metodo storico.") + "</div>");
     n.push('<div class="notice"><b>Addizionale comunale:</b> l\'acconto 2026 (rigo RV17, 30% dell\'imponibile 2025 per l\'aliquota comunale) è di ' + fm(a.accCom) + (a.accCom - a.accComVers > 0.005 ? ", di cui " + fm(a.accCom - a.accComVers) + " trattenuti in busta paga" : "") + ". Si versa in un'unica soluzione a giugno con il saldo (codice tributo 3843), quindi non riguarda il 30 novembre. Per il 2027 è stimato in " + fm(b.accComVers) + ".</div>");
-    n.push('<p class="sub" style="margin:0">Regole: acconto al 100% della base se almeno 52 €; prima rata 40% (50% per ISA e forfettari con attività soggette a ISA), seconda rata il resto; rata unica a novembre se la prima non supera 103 €. La cedolare secca segue sempre il 40% + 60% (rigo LC2). Codici della prima rata: IRPEF 4033, cedolare 1840, forfettario 1790.</p>');
+    var ti = taxes.filter(function (t) { return t.inps; })[0];
+    if (ti) n.push('<div class="notice"><b>Contributi INPS:</b> ' + (ti.cod === "AP" || ti.cod === "CP"
+      ? "la base è il contributo sul reddito 2025 eccedente il minimale, calcolato con aliquote e scaglioni 2026 (minimale 18.808 €, soglia 56.224 €); si versa in due rate uguali, a giugno e il 30 novembre. I contributi fissi sul minimale si pagano a parte in quattro rate (la terza è scaduta il 16 novembre 2026, la quarta scade il 16 febbraio 2027) e non sono in questa tabella."
+      : "la base è l\'80% del contributo sul reddito professionale 2025, calcolato con l\'aliquota 2026 fino al massimale di 122.295 €; si versa in due rate del 40%, a giugno e il 30 novembre.") +
+      " La seconda rata non è rateizzabile (circolare INPS 62/2026). Per i contributi le norme non prevedono espressamente il metodo previsionale: usalo con prudenza, perché un acconto insufficiente comporta sanzioni civili e interessi.</div>");
+    n.push('<p class="sub" style="margin:0">Regole: acconto al 100% della base se almeno 52 €; prima rata 40% (50% per ISA e forfettari con attività soggette a ISA), seconda rata il resto; rata unica a novembre se la prima non supera 103 €. La cedolare secca segue sempre il 40% + 60% (rigo LC2). Codici della prima rata: IRPEF 4033, cedolare 1840, forfettario 1790. Le causali INPS (AP, CP, PXX, P10) vanno nella sezione INPS dell\'F24 con la codeline indicata nel Cassetto previdenziale.</p>');
     $("allnote").innerHTML = n.join("");
   }
 
@@ -1086,16 +1216,16 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
     h += "<h1>Riepilogo imposte e acconti di novembre 2026</h1>";
     h += '<div class="meta">' + (c.cliente.trim() ? "Cliente: <b>" + esc(c.cliente.trim()) + "</b> · " : "") + "Data: " + esc(d.oggi) + (c.studio.trim() ? " · Preparato da: " + esc(c.studio.trim()) : "") + "</div>";
     var tx = x.taxes || [];
-    h += '<div class="due"><div><div class="l">Da versare entro lunedì 30 novembre 2026</div><div class="t">' + (tx.length > 1 ? "Acconti di novembre con un unico modello F24" : "Seconda rata dell\'acconto IRPEF 2026") + '</div><div class="s">Modello F24, sezione Erario, anno di riferimento 2026</div></div>';
+    h += '<div class="due"><div><div class="l">Da versare entro lunedì 30 novembre 2026</div><div class="t">' + (tx.length > 1 ? "Acconti di novembre con un unico modello F24" : "Seconda rata dell\'acconto IRPEF 2026") + '</div><div class="s">Modello F24, anno di riferimento 2026</div></div>';
     h += '<div class="v">' + (x.totScelta > 0 ? fm(x.totScelta) : "nulla da versare") + "</div></div>";
-    h += '<table style="margin:-8px 0 18px"><thead><tr><th>Tributo</th><th>Codice</th><th>Metodo</th><th>Importo</th></tr></thead><tbody>';
-    tx.forEach(function (t) { h += "<tr><td>Acconto " + t.nome + " 2026</td><td class=\"n\">" + t.cod + "</td><td>" + (t.metodo === "prev" ? "previsionale" : "storico") + '</td><td class="n">' + fm(t.scelta) + "</td></tr>"; });
+    h += '<table style="margin:-8px 0 18px"><thead><tr><th>Tributo o contributo</th><th>Codice o causale</th><th>Metodo</th><th>Importo</th></tr></thead><tbody>';
+    tx.forEach(function (t) { h += "<tr><td>Acconto " + t.nome + " 2026" + (t.inps ? " (sezione INPS)" : "") + "</td><td class=\"n\">" + t.cod + "</td><td>" + (t.metodo === "prev" ? "previsionale" : "storico") + '</td><td class="n">' + fm(t.scelta) + "</td></tr>"; });
     h += '<tr class="tot"><td>Totale</td><td></td><td></td><td class="n">' + fm(x.totScelta) + "</td></tr></tbody></table>";
 
     h += "<p>" + nome + ", " ;
     if (anyPrev) {
       h += "in base ai redditi e alle spese che prevediamo per il 2026, le imposte dell'anno risultano inferiori a quelle del 2025. Per questo gli acconti indicati come previsionali sono stati ricalcolati: il 30 novembre si versano " + fm(x.totScelta) + " invece di " + fm((x.taxes || []).reduce(function (s0, t) { return s0 + t.r.stR2; }, 0)) + " del metodo storico.</p>";
-      h += '<div class="note"><b>Da sapere:</b> il calcolo si basa su una stima. Se a consuntivo l\'imposta 2026 risultasse più alta degli acconti versati, sulla differenza sarebbero dovuti una sanzione del 25% e gli interessi, riducibili con il ravvedimento operoso. Ti chiediamo di segnalarci subito eventuali redditi in più rispetto a quanto previsto.</div>';
+      h += '<div class="note"><b>Da sapere:</b> il calcolo si basa su una stima. Se a consuntivo l\'imposta 2026 risultasse più alta degli acconti versati, sulla differenza sarebbero dovuti una sanzione del 25% e gli interessi, riducibili con il ravvedimento operoso. Ti chiediamo di segnalarci subito eventuali redditi in più rispetto a quanto previsto.' + ((x.taxes || []).some(function (t) { return t.inps && t.metodo === "prev"; }) ? " Per i contributi INPS un acconto insufficiente comporta invece sanzioni civili e interessi." : "") + '</div>';
     } else {
       h += "gli acconti sono calcolati sulle imposte della dichiarazione 2025 (metodo storico). Versando questi importi sei al riparo da sanzioni, anche se le imposte 2026 dovessero risultare più alte.</p>";
     }
@@ -1109,12 +1239,12 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
     if (hasIrpef) h += '<tr><td>Saldo 2026 stimato (giugno 2027)</td><td class="n">' + sal(x.stR2) + '</td><td class="n">' + sal(x.prevR2) + "</td></tr></tbody></table>";
 
     h += "<h2>Le tue imposte: 2025 dichiarato e stima 2026</h2><table><thead><tr><th></th><th>2025</th><th>2026 (stima)</th></tr></thead><tbody>";
-    [["Reddito complessivo", a.Rc, b.Rc], ["Oneri deducibili", a.rn3 + a.rn2, b.rn3 + b.rn2], ["Reddito imponibile", a.imp, b.imp], ["Imposta lorda", a.lordo, b.lordo], ["Detrazioni", a.rn22, b.rn22], ["Imposta netta (IRPEF)", a.netta, b.netta, 1], ["Ritenute già subite", x.i25.ritenute, x.i26.ritenute], ["Imposta residua (base dell'acconto)", a.rn34, b.rn34, 1], ["Addizionali regionale e comunale", a.addReg + a.addCom, b.addReg + b.addCom]].concat(a.cImp || b.cImp ? [["Cedolare secca sugli affitti", a.cImp, b.cImp]] : [], a.forf || b.forf ? [["Reddito forfettario netto", a.fNetto, b.fNetto], ["Imposta sostitutiva forfettario", a.fImp, b.fImp]] : [], [["Carico fiscale complessivo", a.carico, b.carico, 1]]).forEach(function (r) {
+    [["Reddito complessivo", a.Rc, b.Rc], ["Oneri deducibili", a.rn3 + a.rn2, b.rn3 + b.rn2], ["Reddito imponibile", a.imp, b.imp], ["Imposta lorda", a.lordo, b.lordo], ["Detrazioni", a.rn22, b.rn22], ["Imposta netta (IRPEF)", a.netta, b.netta, 1], ["Ritenute già subite", x.i25.ritenute, x.i26.ritenute], ["Imposta residua (base dell'acconto)", a.rn34, b.rn34, 1], ["Addizionali regionale e comunale", a.addReg + a.addCom, b.addReg + b.addCom]].concat(a.cImp || b.cImp ? [["Cedolare secca sugli affitti", a.cImp, b.cImp]] : [], a.forf || b.forf ? [["Reddito forfettario netto", a.fNetto, b.fNetto], ["Imposta sostitutiva forfettario", a.fImp, b.fImp]] : [], [["Carico fiscale complessivo", a.carico, b.carico, 1]], a.iTot || b.iTot ? [["Contributi INPS dell'anno", a.iTot, b.iTot], ["Totale imposte e contributi", a.carico + a.iTot, b.carico + b.iTot, 1]] : []).forEach(function (r) {
       h += "<tr" + (r[3] ? ' class="tot"' : "") + "><td>" + r[0] + '</td><td class="n">' + fm(r[1]) + '</td><td class="n">' + fm(r[2]) + "</td></tr>";
     });
     h += "</tbody></table>";
     if (c.noteCliente.trim()) h += '<div class="free">' + esc(c.noteCliente.trim()) + "</div>";
-    h += '<div class="foot">Simulazione basata sui dati del modello Redditi PF 2026 (anno d\'imposta 2025) e sulle regole IRPEF 2026: 23% fino a 28.000 €, 33% fino a 50.000 €, 43% oltre. Gli importi sono indicativi e non sostituiscono la dichiarazione dei redditi. L\'acconto dell\'addizionale comunale si versa a giugno con il saldo. Non comprende i contributi previdenziali.</div>';
+    h += '<div class="foot">Simulazione basata sui dati del modello Redditi PF 2026 (anno d\'imposta 2025) e sulle regole IRPEF 2026: 23% fino a 28.000 €, 33% fino a 50.000 €, 43% oltre. Gli importi sono indicativi e non sostituiscono la dichiarazione dei redditi. L\'acconto dell\'addizionale comunale si versa a giugno con il saldo; i contributi INPS fissi sul minimale seguono le proprie quattro rate.</div>';
     return h + "</div>";
   }
 
@@ -1137,7 +1267,7 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
     }
     L.push("");
     L.push("DA VERSARE ENTRO LUNEDÌ 30 NOVEMBRE 2026");
-    (x.taxes || []).forEach(function (t) { L.push("- Acconto " + t.nome + " 2026, F24 codice tributo " + t.cod + ", anno 2026 (" + (t.metodo === "prev" ? "metodo previsionale" : "metodo storico") + "): " + (t.scelta > 0 ? fm(t.scelta) : "nulla da versare")); });
+    (x.taxes || []).forEach(function (t) { L.push("- Acconto " + t.nome + " 2026, F24 " + (t.inps ? "sezione INPS, causale " : "codice tributo ") + t.cod + ", anno 2026 (" + (t.metodo === "prev" ? "metodo previsionale" : "metodo storico") + "): " + (t.scelta > 0 ? fm(t.scelta) : "nulla da versare")); });
     if ((x.taxes || []).length > 1) L.push("Totale: " + fm(x.totScelta));
     L.push("");
     L.push("Acconti IRPEF 2026 già versati: " + fm(x.primo) + ".");
