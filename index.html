@@ -172,6 +172,7 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
       <span class="rate">fino a 28.000 € <b>23%</b></span>
       <span class="rate changed">28.000–50.000 € <s>35%</s><b>33%</b></span>
       <span class="rate">oltre 50.000 € <b>43%</b></span>
+      <span class="rate" title="Proiezione 2027">2027: 33% fino a <b>55.000 €</b></span>
     </div>
   </div>
 </header>
@@ -605,7 +606,7 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
       </ol>
       <h3>Proiezione 2027</h3>
       <ol>
-        <li>La scheda 2027 parte dai dati 2026 (pulsante "Copia dai dati 2026") e usa le regole 2026: scaglioni 23/33/43%, detrazioni, cuneo fiscale, taglio di 440 € oltre 200.000 €, minimali e massimali INPS 2026. Vanno aggiornati con la Legge di Bilancio 2027 e con le circolari INPS di inizio 2027.</li>
+        <li>La scheda 2027 parte dai dati 2026 (pulsante "Copia dai dati 2026") e usa gli scaglioni 2027 (23% fino a 28.000 €, 33% fino a 55.000 €, 43% oltre) e per il resto le regole 2026: detrazioni, cuneo fiscale, taglio di 440 € oltre 200.000 €, minimali e massimali INPS 2026. Vanno aggiornati con la Legge di Bilancio 2027 e con le circolari INPS di inizio 2027.</li>
         <li>La tabella dei versamenti 2027 usa il metodo storico: saldo 2026 a giugno (codici 4001, 1842, 1792, 3801, 3844) e acconti 2027 calcolati sulla stima 2026 (4033/4034, 1840/1841, 1790/1791, causali INPS), più l'acconto dell'addizionale comunale (3843).</li>
       </ol>
       <h3>Acconto IRPEF 2026 (righi RN61–RN62)</h3>
@@ -626,8 +627,8 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
   var YEARS = {
     2025: { lim: [0, 28000, 50000], al: [0.23, 0.35, 0.43], cut440: false, prevCap: 5164.57 },
     2026: { lim: [0, 28000, 50000], al: [0.23, 0.33, 0.43], cut440: true, prevCap: 5300 },
-    // 2027: regole 2026 in attesa della Legge di Bilancio 2027 (da aggiornare)
-    2027: { lim: [0, 28000, 50000], al: [0.23, 0.33, 0.43], cut440: true, prevCap: 5300 }
+    // 2027: secondo scaglione al 33% esteso fino a 55.000 €; il resto come nel 2026 (da verificare con la Legge di Bilancio 2027)
+    2027: { lim: [0, 28000, 55000], al: [0.23, 0.33, 0.43], cut440: true, prevCap: 5300 }
   };
   // Tabella aliquote addizionale regionale, anno d'imposta 2025 (Redditi PF 2026, fasc. 1)
   var REGIONI = [
@@ -973,7 +974,7 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
       ? '<span>Dati del modello Redditi PF 2026, regole 2025.</span><button type="button" id="copyBtn" data-from="2025" data-to="2026">Copia nel 2026</button>'
       : cur === "2026"
       ? '<span>Stima dell\'anno in corso, regole 2026.</span><button type="button" id="copyBtn" data-from="2025" data-to="2026">Copia dai dati 2025</button>'
-      : '<span>Proiezione: regole 2026 in attesa della Legge di Bilancio 2027.</span><button type="button" id="copyBtn" data-from="2026" data-to="2027">Copia dai dati 2026</button>';
+      : '<span>Proiezione: 33% fino a 55.000 €, altre regole 2026, in attesa del testo definitivo della Legge di Bilancio 2027.</span><button type="button" id="copyBtn" data-from="2026" data-to="2027">Copia dai dati 2026</button>';
     $("rlWrap").hidden = inp.tipo !== "dip";
     $("contrattoWrap").style.visibility = inp.tipo === "dip" ? "visible" : "hidden";
     $("addRegWrap").hidden = inp.regione !== "custom";
@@ -1151,7 +1152,7 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
     renderAll(taxes, totScelta, totSt, a, b);
     renderProj({ a: a, b: b, c: c, st27: st27, saldo26: saldo26, saldo27: saldo27, isa: isa, ced: ced, frf: frf, inps: inps, inpsR2: inpsR2,
       inpsSaldo26: inpsSaldo26, inpsAcc27: inpsAcc27, g27: g27, isGS27: isGS27, showCed: showCed, showForf: showForf, showInps: showInps, vers27: vers27, i27: i27 });
-    renderClient({ taxes: taxes, totScelta: totScelta, a: a, b: b, i25: i25, i26: i26, st: st, stR2: stR2, prevTot: prevTot, prevR2: prevR2, primo: primo, minor: minor, margine: margine, baseSt: baseSt, basePrev: basePrev, isa: isa });
+    renderClient({ taxes: taxes, totScelta: totScelta, a: a, b: b, c: c, i27: i27, i25: i25, i26: i26, st: st, stR2: stR2, prevTot: prevTot, prevR2: prevR2, primo: primo, minor: minor, margine: margine, baseSt: baseSt, basePrev: basePrev, isa: isa });
     renderBrackets(a, b);
     renderChart(i26, b.Rc);
     save();
@@ -1239,7 +1240,7 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
     h += '<tr class="grand"><td>Totale stimato</td><td></td><td>' + fm(jun) + "</td><td></td><td>" + fm(nov) + "</td></tr></tbody>";
     $("projtable").innerHTML = h;
     lastProj = { rows: rows, jun: jun, nov: nov };
-    $("projSub").textContent = "Versamenti previsti nel 2027 con il metodo storico, partendo dalla stima 2026 e dai versamenti di novembre scelti sopra. Per il 2027 valgono le regole 2026 finché non saranno pubblicate la Legge di Bilancio 2027 e le circolari INPS 2027.";
+    $("projSub").textContent = "Versamenti previsti nel 2027 con il metodo storico, partendo dalla stima 2026 e dai versamenti di novembre scelti sopra. Per il 2027 il secondo scaglione al 33% arriva a 55.000 €; le altre regole e i parametri INPS restano quelli 2026 finché non saranno pubblicati il testo definitivo della Legge di Bilancio 2027 e le circolari INPS 2027.";
     var n = [];
     n.push('<div class="notice" style="border-color:var(--accent);background:var(--accent-soft)"><b style="color:var(--accent)">Imposte 2027 stimate</b> (scheda 2027): IRPEF netta ' + fm(c.netta) + ", carico fiscale complessivo " + fm(c.carico) + (x.showInps ? ", contributi INPS " + fm(c.iTot) : "") + ". Con gli acconti storici sopra, il saldo IRPEF 2027 a giugno 2028 sarebbe di " + fm(Math.abs(x.saldo27)) + (x.saldo27 >= 0 ? " a debito." : " a credito.") + (x.showInps && x.i27.inpsAuto && x.i27.inpsGest !== "none" ? " Nel 2027 sono stati dedotti in automatico " + fm(x.vers27.tot) + " di contributi INPS." : "") + "</div>");
     if (x.showInps && !x.isGS27) n.push('<div class="notice"><b>Contributi fissi INPS 2027:</b> ' + fm(c.iFixed) + " in quattro rate da " + fm(c.iFixed / 4) + " (maggio, agosto e novembre 2027, febbraio 2028), oltre ai versamenti della tabella. Minimale e aliquote 2027 sono quelli 2026 fino alla circolare INPS di inizio anno.</div>");
@@ -1284,7 +1285,7 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
     ".rep .due .l{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#0d6b5a;font-weight:600}" +
     ".rep .due .t{font-size:15px;font-weight:600;margin-top:2px}.rep .due .s{font-size:12.5px;color:#5c6a64}" +
     ".rep .due .v{font-family:'IBM Plex Mono',Menlo,monospace;font-size:26px;font-weight:600;color:#0d6b5a;white-space:nowrap}" +
-    ".rep h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#5c6a64;margin:22px 0 8px;font-weight:600}" +
+    ".rep h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#5c6a64;margin:30px 0 8px;font-weight:600}" +
     ".rep table{width:100%;border-collapse:collapse;font-size:13.5px}" +
     ".rep th,.rep td{padding:6px 8px;border-bottom:1px solid #d8dfdb;text-align:right;white-space:nowrap}" +
     ".rep th:first-child,.rep td:first-child{text-align:left;white-space:normal}" +
@@ -1333,19 +1334,20 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
     function sal(r2) { var v = round2(x.b.rn34 - x.primo - r2); return fm(Math.abs(v)) + (v >= 0 ? " a debito" : " a credito"); }
     if (hasIrpef) h += '<tr><td>Saldo 2026 stimato (giugno 2027)</td><td class="n">' + sal(x.stR2) + '</td><td class="n">' + sal(x.prevR2) + "</td></tr></tbody></table>";
 
-    h += "<h2>Le tue imposte: 2025 dichiarato e stima 2026</h2><table><thead><tr><th></th><th>2025</th><th>2026 (stima)</th></tr></thead><tbody>";
-    [["Reddito complessivo", a.Rc, b.Rc], ["Oneri deducibili", a.rn3 + a.rn2, b.rn3 + b.rn2], ["Reddito imponibile", a.imp, b.imp], ["Imposta lorda", a.lordo, b.lordo], ["Detrazioni", a.rn22, b.rn22], ["Imposta netta (IRPEF)", a.netta, b.netta, 1], ["Ritenute già subite", x.i25.ritenute, x.i26.ritenute], ["Imposta residua (base dell'acconto)", a.rn34, b.rn34, 1], ["Addizionali regionale e comunale", a.addReg + a.addCom, b.addReg + b.addCom]].concat(a.cImp || b.cImp ? [["Cedolare secca sugli affitti", a.cImp, b.cImp]] : [], a.forf || b.forf ? [["Reddito forfettario netto", a.fNetto, b.fNetto], ["Imposta sostitutiva forfettario", a.fImp, b.fImp]] : [], [["Carico fiscale complessivo", a.carico, b.carico, 1]], a.iTot || b.iTot ? [["Contributi INPS dell'anno", a.iTot, b.iTot], ["Totale imposte e contributi", a.carico + a.iTot, b.carico + b.iTot, 1]] : []).forEach(function (r) {
-      h += "<tr" + (r[3] ? ' class="tot"' : "") + "><td>" + r[0] + '</td><td class="n">' + fm(r[1]) + '</td><td class="n">' + fm(r[2]) + "</td></tr>";
+    var p27 = x.c || x.b;
+    h += "<h2>Le tue imposte: 2025 dichiarato, stima 2026 e proiezione 2027</h2><table><thead><tr><th></th><th>2025</th><th>2026 (stima)</th><th>2027 (proiezione)</th></tr></thead><tbody>";
+    [["Reddito complessivo", a.Rc, b.Rc, p27.Rc], ["Oneri deducibili", a.rn3 + a.rn2, b.rn3 + b.rn2, p27.rn3 + p27.rn2], ["Reddito imponibile", a.imp, b.imp, p27.imp], ["Imposta lorda", a.lordo, b.lordo, p27.lordo], ["Detrazioni", a.rn22, b.rn22, p27.rn22], ["Imposta netta (IRPEF)", a.netta, b.netta, p27.netta, 1], ["Ritenute già subite", x.i25.ritenute, x.i26.ritenute, x.i27.ritenute], ["Imposta residua (base dell'acconto)", a.rn34, b.rn34, p27.rn34, 1], ["Addizionali regionale e comunale", a.addReg + a.addCom, b.addReg + b.addCom, p27.addReg + p27.addCom]].concat(a.cImp || b.cImp || p27.cImp ? [["Cedolare secca sugli affitti", a.cImp, b.cImp, p27.cImp]] : [], a.forf || b.forf || p27.forf ? [["Reddito forfettario netto", a.fNetto, b.fNetto, p27.fNetto], ["Imposta sostitutiva forfettario", a.fImp, b.fImp, p27.fImp]] : [], [["Carico fiscale complessivo", a.carico, b.carico, p27.carico, 1]], a.iTot || b.iTot || p27.iTot ? [["Contributi INPS dell'anno", a.iTot, b.iTot, p27.iTot], ["Totale imposte e contributi", a.carico + a.iTot, b.carico + b.iTot, p27.carico + p27.iTot, 1]] : []).forEach(function (r) {
+      h += "<tr" + (r[4] ? ' class="tot"' : "") + "><td>" + r[0] + '</td><td class="n">' + fm(r[1]) + '</td><td class="n">' + fm(r[2]) + '</td><td class="n">' + fm(r[3]) + "</td></tr>";
     });
     h += "</tbody></table>";
     if (lastProj) {
       h += "<h2>Previsione dei versamenti 2027</h2><table><thead><tr><th></th><th>Giugno 2027</th><th>Novembre 2027</th></tr></thead><tbody>";
       lastProj.rows.forEach(function (r) { h += "<tr><td>" + r[0] + '</td><td class="n">' + (r[2] == null ? "—" : fm(r[2])) + '</td><td class="n">' + (r[4] == null ? "—" : fm(r[4])) + "</td></tr>"; });
       h += '<tr class="tot"><td>Totale stimato</td><td class="n">' + fm(lastProj.jun) + '</td><td class="n">' + fm(lastProj.nov) + "</td></tr></tbody></table>";
-      h += "<p style=\"font-size:12.5px;color:#5c6a64\">Stima con le regole attuali: la aggiorneremo dopo la Legge di Bilancio 2027. Gli importi negativi sono crediti da compensare.</p>";
+      h += "<p style=\"font-size:12.5px;color:#5c6a64\">Proiezione con il secondo scaglione IRPEF al 33% esteso fino a 55.000 € e le altre regole attuali: la aggiorneremo con il testo definitivo della Legge di Bilancio 2027. Gli importi negativi sono crediti da compensare.</p>";
     }
     if (c.noteCliente.trim()) h += '<div class="free">' + esc(c.noteCliente.trim()) + "</div>";
-    h += '<div class="foot">Simulazione basata sui dati del modello Redditi PF 2026 (anno d\'imposta 2025) e sulle regole IRPEF 2026: 23% fino a 28.000 €, 33% fino a 50.000 €, 43% oltre. Gli importi sono indicativi e non sostituiscono la dichiarazione dei redditi. L\'acconto dell\'addizionale comunale si versa a giugno con il saldo; i contributi INPS fissi sul minimale seguono le proprie quattro rate.</div>';
+    h += '<div class="foot">Simulazione basata sui dati del modello Redditi PF 2026 (anno d\'imposta 2025) e sulle regole IRPEF 2026 (23% fino a 28.000 €, 33% fino a 50.000 €, 43% oltre); per il 2027 il 33% si applica fino a 55.000 €. Gli importi sono indicativi e non sostituiscono la dichiarazione dei redditi. L\'acconto dell\'addizionale comunale si versa a giugno con il saldo; i contributi INPS fissi sul minimale seguono le proprie quattro rate.</div>';
     return h + "</div>";
   }
 
@@ -1380,7 +1382,7 @@ footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
       L.push("");
       L.push("Da sapere: il calcolo si basa su una stima. Se a consuntivo l'imposta 2026 risultasse più alta degli acconti versati, sulla differenza sarebbero dovuti una sanzione del 25% e gli interessi, riducibili con il ravvedimento operoso. Ti chiediamo di segnalarci subito eventuali redditi in più rispetto al previsto.");
     }
-    if (lastProj) { L.push(""); L.push("Previsione 2027 (regole attuali, da aggiornare dopo la Legge di Bilancio): giugno " + fm(lastProj.jun) + ", novembre " + fm(lastProj.nov) + "."); }
+    if (lastProj) { L.push(""); L.push("Previsione 2027 (33% fino a 55.000 €, da confermare con la Legge di Bilancio): imposta netta IRPEF stimata " + fm((x.c || x.b).netta) + "; versamenti a giugno " + fm(lastProj.jun) + ", novembre " + fm(lastProj.nov) + "."); }
     if (c.noteCliente.trim()) { L.push(""); L.push(c.noteCliente.trim()); }
     L.push("");
     L.push("Un cordiale saluto" + (c.studio.trim() ? ",\n" + c.studio.trim() : "."));
